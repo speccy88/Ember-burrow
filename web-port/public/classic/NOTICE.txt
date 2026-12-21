@@ -1,0 +1,28 @@
+Public source export: modified DevilutionX runtime. The hosted archive service and game resources described below are excluded. See ../../README.md.
+
+DevilutionX for browser play
+Modified Emscripten host for Emberburrow
+DevilutionX by diasurgical and contributors
+https://github.com/diasurgical/DevilutionX/tree/21cf11243ca9cbe111923f277c4ffdbc711b5135
+Build 1.6.0-dev-Release-21cf11243 from https://devilutionx.app/
+Sustainable Use License 1.0 supplied in ../DevilutionX-LICENSE.md
+
+Modified for Emberburrow. Both worlds read the published DIABDAT.MPQ
+from the site's object storage. Players may optionally use a local file.
+Local files and hero saves stay on the player's device.
+
+The modified web host uses a shared IDBFS save directory, touch controls
+and an in-session world selector. The WASM build includes presentation
+hooks for sprites, text, map scenery, palette, sound and panel refresh.
+A press between frames also refreshes the native pointer target.
+The two passes are engine/mirror.py with WABT 1.0.32 followed by
+engine/presentation.py with WABT 1.0.41. See ../../README.md.
+The original engine support package devilutionx.data is unchanged.
+For Light and Valbois, see ../audio/credits.html for the original score
+and the attribution of the instrument and sound effect recordings. CC0
+applies to the older fallback tracks as stated in ../audio/LICENSE.txt.
+The other world's audio comes from the player's own archive.
+
+Catalogue français adapté pour Emberburrow à partir de Translations/fr.po
+(Mathieu Maret et @Phalcon22, 2021), révision 21cf11243 ci-dessus.
+Interface haute définition et illustrations originales pour le monde de la Lumière.

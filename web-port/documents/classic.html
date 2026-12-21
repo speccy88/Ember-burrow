@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr-CA"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>Emberburrow</title>
+<meta name="theme-color" content="#090c15">
+<link rel="icon" href="art/gate.webp"><link rel="stylesheet" href="library.css?v=37">
+</head><body class="classic">
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg">
+<symbol id="left" viewBox="0 0 24 24"><path d="M19 12H5m7 7-7-7 7-7"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V5l1-1h6l2 3h8l1 1v2M3 19h16l3-8H6z"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="return" viewBox="0 0 24 24"><path d="M20 5v10H4m6-6-6 6 6 6"/></symbol>
+<symbol id="keyboard" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.1M9 9h.1M13 9h.1M17 9h.1M7 12h.1M11 12h.1M15 12h.1M7 15h10"/></symbol>
+</svg>
+<main id="setup" class="shell" hidden>
+<a class="back" href="./"><svg><use href="#left"/></svg>Mondes</a>
+<section class="import">
+<div class="gate"></div>
+<div class="copy">
+<h1 id="setupTitle">Emberburrow</h1>
+<p>Les deux mondes partagent le même personnage, le même inventaire et les mêmes sauvegardes. Certaines scènes et voix du monde des Ténèbres peuvent faire peur.</p>
+<div id="remote"><p id="cloudInfo" role="status">Vérification des données du jeu…</p><button class="primary" id="cloudPlay" disabled>Jouer</button></div>
+<details id="local"><summary>Utiliser un fichier local</summary>
+<p id="instructions">Choisis le fichier <b>DIABDAT.MPQ</b> de ton installation du jeu. Le fichier local reste sur cet appareil.</p>
+<div id="stored" hidden><p id="detail"></p><button class="primary" id="play">Jouer</button></div>
+<input type="file" id="file" hidden aria-label="Archive du jeu">
+<button id="browse" class="primary"><svg><use href="#folder"/></svg><span>Choisir DIABDAT.MPQ</span></button>
+<label id="remember"><input type="checkbox" id="keep" checked>Conserver ce fichier dans ce navigateur</label>
+<button class="text-button" id="remove" hidden>Retirer la copie locale du MPQ</button>
+</details>
+<p id="error" role="alert" hidden></p>
+<input id="restartAddress" readonly type="url" spellcheck="false" hidden>
+<a id="fresh" class="text-button" target="_blank" rel="noopener" hidden></a>
+<p class="legal"><a href="classic/NOTICE.txt" target="_blank">DevilutionX 1.6.0-dev modifié</a> · <a href="DevilutionX-LICENSE.md" target="_blank">Licence</a> · <a id="musicCredits" href="audio/credits.html?lang=fr" target="_blank" rel="noopener">Musique</a></p>
+</div>
+</section>
+</main>
+<section id="session" hidden>
+<header id="top">
+<button id="switch" aria-label="Retour aux mondes"><svg><use href="#left"/></svg>Mondes</button>
+<span class="brand" id="brand" aria-live="polite">Emberburrow</span>
+<button id="cross" aria-keyshortcuts="Shift+M" title="Changer de monde (Maj + M)" disabled>
+<svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+<svg class="moon" viewBox="0 0 24 24"><path d="M21 15A10 10 0 0 1 9 3 9.6 9.6 0 1 0 21 15Z"/><path d="M17 2v6m-3-3h6"/></svg>
+<span id="destination">Lumière</span></button>
+<div>
+<button id="esc" data-key="Escape">Échap</button>
+<button id="typeName" aria-label="Saisir le nom du héros" title="Saisir le nom du héros" hidden><svg><use href="#keyboard"/></svg></button><button id="saves" title="Sauvegarder ou charger" aria-label="Sauvegarder ou charger"><svg viewBox="0 0 24 24"><path d="M3 4h14l4 4v13H3zM7 4v6h9V4M7 21v-7h10v7"/></svg></button><button id="keys">Aide</button>
+<button id="expand" hidden aria-label="Plein écran"><svg><use href="#full"/></svg></button>
+</div>
+</header>
+<div id="stage"></div>
+<div id="touch">
+<button data-key="i">Objets</button><button data-key="Tab">Carte</button><button data-key="s">Sorts</button><button id="alt" aria-pressed="false">Lancer</button>
+<button id="name" aria-label="Saisir le nom du héros"><svg><use href="#keyboard"/></svg></button><button data-key="Enter" aria-label="Entrée"><svg><use href="#return"/></svg></button>
+</div>
+<div id="busy" role="status"><div class="spark"></div><b id="status">Préparation du jeu…</b><progress id="transfer" aria-labelledby="status" hidden></progress><button class="text-button" id="cancel">Annuler</button></div>
+<div id="warning" role="alert" hidden></div>
+</section>
+<dialog id="dialog">
+<h2></h2><div id="body"></div>
+<div class="buttons"><button id="no">Annuler</button><button class="primary" id="yes">OK</button></div>
+</dialog>
+<script src="locale.js?v=36"></script><script src="archive.js?v=36"></script><script src="cloud.js?v=37"></script><script src="classic.js?v=42"></script>
+</body></html>

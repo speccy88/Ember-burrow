@@ -17,3 +17,7 @@ private/
 dist/
 build/
 .venv/
+!web-port/public/classic/devilutionx.wasm
+!web-port/engine.sha256
+!web-port/engine/audio/sources.json
+!local-devilutionx/manifest.ini
