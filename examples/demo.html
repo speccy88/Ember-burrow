@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Synthetic sprite atlas test</title>
+<h1>Original synthetic sprite atlas</h1>
+<canvas width="128" height="128" style="image-rendering:pixelated;background:#243344"></canvas>
+<p id="status">Loading atlas</p>
+<script type="module">
+const status = document.querySelector('#status');
+try {
+  const meta = await (await fetch('out/hd.json')).json();
+  const img = new Image(); img.src = 'out/'+meta.image; await img.decode();
+  if(img.width!==meta.frames*meta.width||img.height!==meta.directions*meta.height) throw new Error('Atlas mismatch');
+  const c = document.querySelector('canvas').getContext('2d');
+  c.imageSmoothingEnabled=false;
+  let tick=0;
+  function draw(){
+    c.clearRect(0,0,128,128);
+    c.drawImage(img,(tick%meta.frames)*meta.width,Math.floor(tick/meta.frames)%meta.directions*meta.height,meta.width,meta.height,0,0,128,128);
+    tick++;
+  }
+  draw(); setInterval(draw,150); status.textContent='Atlas loaded; four frames, eight directions.';
+} catch(e){status.textContent=e.message;}
+</script>
+</html>

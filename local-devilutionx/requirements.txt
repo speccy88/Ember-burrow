@@ -1,0 +1,4 @@
+# Verified in clean Python 3.12 environment on Linux, December 2026.
+Pillow==13.0.0
+numpy==2.3.5
+scipy==1.17.0

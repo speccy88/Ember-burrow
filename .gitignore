@@ -36,3 +36,17 @@ build/
 !assets/graphics/desktop/**/*.pcx
 !assets/graphics/desktop-1.5.5-variants/**/*.cel
 !assets/graphics/desktop-1.5.5-variants/**/*.cl2
+
+# Technical documentation, smoke tests and original engine input.
+!docs/**/*.md
+!examples/*.py
+!examples/*.mjs
+!examples/*.html
+!examples/*.md
+!examples/*.wat
+!web-port/upstream/devilutionx.wasm
+!web-port/rebuild-wasm.sh
+!local-devilutionx/requirements.txt
+!web-port/engine/audio/requirements.txt
+# Outputs remain private and ignored.
+examples/out/
