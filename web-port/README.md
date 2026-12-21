@@ -27,3 +27,7 @@ The launcher and iframe are under documents. Run python3 serve.py and open http:
 Both worlds preload resources. Restore your own matching public tree before launching, including classic/devilutionx.data (SHA-256 331752e4adebcd3d0254de9e9a161f264cf2746d8de5e51ebdc54a2233b0876e), mirror packs and indices, HD sheets, fonts, UI images, audio, catalogues and tables. See public/classic/mirror.js for the required files. The private palette rows were removed from palette.js. Supply globalThis.EmberPaletteRows before initialization as [hash, base64 palette, cycle] rows if needed. The default is empty. The full resource regression is node tests/mirror.cjs.
 
 The optional engine/make_catalogue.py tool needs polib, the matching Translations/fr.po and private engine/fr-changes.json and engine/affixes.json. The HD packer uses sharp and private source sheets. See engine/audio/README.md for audio dependencies. The audio source list is metadata only. Check third-party licenses before distributing any generated output. The original Sites checkout did not include generators for every packed resource.
+
+## Recoverable artwork
+
+The audited WebP artwork and atlas coordinates are in [assets/graphics/web-port](../assets/graphics/web-port). Copy them into the corresponding public directories as described in the [graphics inventory](../assets/graphics/README.md). Other inputs are still required.

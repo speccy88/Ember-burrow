@@ -24,3 +24,15 @@ build/
 
 !local-devilutionx/package.json
 !local-devilutionx/package-lock.json
+
+# Audited Emberburrow artwork only. Keep retail archives and all other inputs ignored.
+!assets/graphics/manifest.json
+!assets/graphics/web-port/art/*.webp
+!assets/graphics/web-port/hd/*.webp
+!assets/graphics/web-port/hd/sheets.json
+!assets/graphics/desktop/**/*.cel
+!assets/graphics/desktop/**/*.cl2
+!assets/graphics/desktop/**/*.clx
+!assets/graphics/desktop/**/*.pcx
+!assets/graphics/desktop-1.5.5-variants/**/*.cel
+!assets/graphics/desktop-1.5.5-variants/**/*.cl2

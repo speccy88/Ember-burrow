@@ -39,3 +39,7 @@ The replacement sprite encoder takes palette-indexed PNGs with frames across col
 The audio converter preserves relative paths and writes 22,050 Hz mono 16-bit PCM effects or 44,100 Hz stereo MP3 music. It refuses overwrites. The original compose.py synthesizes town, dungeon and boss tracks alongside the script. Move the resulting MP3s into your private input directory under the required resource names.
 
 The MPQ writer adds manifest.ini, the mod Lua script and documentation. It compresses entries and checks each against its staged input before writing the archive. The synthetic test decodes the generated sprite rows, checks audio and creates both package types. It does not launch DevilutionX.
+
+## Recoverable artwork
+
+The audited native graphics are in [assets/graphics/desktop](../assets/graphics/desktop). Their relative paths match the native MPQ. They do not include palettes, maps or audio. See the [graphics inventory](../assets/graphics/README.md).
