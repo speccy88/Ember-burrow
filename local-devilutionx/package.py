@@ -1,5 +1,6 @@
 """Package a private directory of replacement resources. Requires Python 3.10+."""
 import argparse
+import json
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 import shutil
@@ -44,7 +45,7 @@ with tempfile.TemporaryDirectory() as tmp:
         shutil.copyfile(root/lua,stage/lua)
     files = sorted(p.relative_to(stage).as_posix() for p in stage.rglob('*') if p.is_file())
     if packed:
-        subprocess.run(['smpq','-c',str(stage/'emberburrow.mpq'),*files],cwd=stage,check=True)
+        subprocess.run(['node',root/'pack-mpq.mjs'], cwd=stage, input=json.dumps(files), text=True, check=True)
         shutil.move(stage/'emberburrow.mpq',output)
     else:
         with ZipFile(output,'x',ZIP_DEFLATED) as archive:

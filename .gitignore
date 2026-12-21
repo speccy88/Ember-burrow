@@ -21,3 +21,6 @@ build/
 !web-port/engine.sha256
 !web-port/engine/audio/sources.json
 !local-devilutionx/manifest.ini
+
+!local-devilutionx/package.json
+!local-devilutionx/package-lock.json
